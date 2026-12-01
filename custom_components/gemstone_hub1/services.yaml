@@ -1,0 +1,79 @@
+play_library_pattern:
+  target:
+    entity:
+      integration: gemstone_hub1
+      domain: light
+  fields:
+    pattern:
+      required: true
+      example: "Candycane"
+      selector:
+        text:
+    folder:
+      required: false
+      example: "Christmas-1"
+      selector:
+        text:
+
+play_pattern:
+  target:
+    entity:
+      integration: gemstone_hub1
+      domain: light
+  fields:
+    colors:
+      required: true
+      example: "[[255, 0, 0], [0, 255, 0], [0, 0, 0, 255]]"
+      selector:
+        object:
+    animation:
+      required: false
+      example: 3
+      selector:
+        number:
+          min: 0
+          max: 255
+          mode: box
+    direction:
+      required: false
+      example: 0
+      selector:
+        number:
+          min: 0
+          max: 255
+          mode: box
+    speed:
+      required: false
+      example: 128
+      selector:
+        number:
+          min: 0
+          max: 255
+          mode: slider
+    brightness:
+      required: false
+      example: 255
+      selector:
+        number:
+          min: 0
+          max: 255
+          mode: slider
+    background:
+      required: false
+      example: "[0, 0, 0, 0]"
+      selector:
+        object:
+
+send_raw_pattern:
+  target:
+    entity:
+      integration: gemstone_hub1
+      domain: light
+  fields:
+    dp101:
+      required: true
+      example: "AwAAAAAAAAEAgP8DAf8AAAA="
+      selector:
+        text:
+
+update_library:

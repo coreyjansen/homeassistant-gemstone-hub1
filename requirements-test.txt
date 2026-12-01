@@ -1,0 +1,5 @@
+# Test and lint dependencies. Tested with Python 3.13, which caps Home
+# Assistant at 2026.2.x; the integration itself targets Home Assistant 2026.11.
+pytest-homeassistant-custom-component==0.13.316
+tinytuya==1.21.2
+ruff

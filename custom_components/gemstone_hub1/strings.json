@@ -1,0 +1,248 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Gemstone Lights Hub1",
+        "description": "Connect to a first-generation Gemstone Lights hub over the local network (Tuya protocol 3.4). Signing in with your Gemstone account fetches the hub's local key for you.",
+        "menu_options": {
+          "account": "Sign in with Gemstone account",
+          "manual": "Enter device ID and local key"
+        }
+      },
+      "account": {
+        "title": "Sign in with Gemstone account",
+        "description": "Use the email and password of the Gemstone Lights app. They are used once to fetch the hub's local key and are not stored.",
+        "data": {
+          "email": "Email",
+          "password": "Password",
+          "country_code": "Country code"
+        },
+        "data_description": {
+          "email": "The email address you sign in to the Gemstone Lights app with.",
+          "password": "Your Gemstone account password. It is not stored.",
+          "country_code": "Phone country code of the account, without the plus sign. 1 for the United States and Canada."
+        }
+      },
+      "device": {
+        "title": "Choose the hub",
+        "description": "Pick the hub and enter its address on your local network, or leave the address empty to search for it.",
+        "data": {
+          "device": "Device",
+          "host": "Host",
+          "scan_network": "Network to search",
+          "name": "Name"
+        },
+        "data_description": {
+          "device": "Devices on your Gemstone account that are not set up yet.",
+          "host": "The hub's LAN IP address or host name, as shown in your router. Leave it empty to search your network for the hub (the Gemstone cloud only knows its internet address). Give the hub a fixed address in your router.",
+          "scan_network": "Only used when Host is empty and the hub does not announce itself. The network the hub is on, for example 192.168.1.0/24, or any address on it. Separate several with commas. Home Assistant's own networks are always searched too.",
+          "name": "Optional name for the hub. Defaults to the name in the Gemstone app."
+        }
+      },
+      "manual": {
+        "title": "Enter the hub's details",
+        "description": "Connect with a device ID and local key you already have.",
+        "data": {
+          "host": "Host",
+          "scan_network": "Network to search",
+          "device_id": "Device ID",
+          "local_key": "Local key",
+          "name": "Name"
+        },
+        "data_description": {
+          "host": "IP address or host name of the hub. Leave it empty to search your network for the hub. Give it a fixed address in your router.",
+          "scan_network": "Only used when Host is empty and the hub does not announce itself. The network the hub is on, for example 192.168.1.0/24, or any address on it. Separate several with commas. Home Assistant's own networks are always searched too.",
+          "device_id": "The hub's Tuya device ID.",
+          "local_key": "The hub's 16 character Tuya local key. A firmware update can change it.",
+          "name": "Optional name for the hub."
+        }
+      },
+      "reconfigure": {
+        "title": "Reconfigure Gemstone Lights Hub1",
+        "description": "Change the hub's address or local key. If a firmware update changed the key, sign in with your Gemstone account to fetch the new one.",
+        "menu_options": {
+          "reconfigure_account": "Sign in with Gemstone account",
+          "reconfigure_manual": "Enter address and local key"
+        }
+      },
+      "reconfigure_account": {
+        "title": "Fetch the local key from your Gemstone account",
+        "description": "Sign in to fetch the hub's current local key. The email and password are not stored.",
+        "data": {
+          "email": "Email",
+          "password": "Password",
+          "country_code": "Country code",
+          "host": "Host",
+          "scan_network": "Network to search"
+        },
+        "data_description": {
+          "email": "The email address you sign in to the Gemstone Lights app with.",
+          "password": "Your Gemstone account password. It is not stored.",
+          "country_code": "Phone country code of the account, without the plus sign. 1 for the United States and Canada.",
+          "host": "The hub's LAN IP address or host name. Leave it empty to search your network for the hub; the Gemstone cloud only knows its internet address.",
+          "scan_network": "Only used when Host is empty and the hub does not announce itself. The network the hub is on, for example 192.168.1.0/24, or any address on it. Separate several with commas. Home Assistant's own networks are always searched too."
+        }
+      },
+      "reconfigure_manual": {
+        "title": "Reconfigure Gemstone Lights Hub1",
+        "description": "Change the hub's address or local key.",
+        "data": {
+          "host": "Host",
+          "scan_network": "Network to search",
+          "local_key": "Local key"
+        },
+        "data_description": {
+          "host": "IP address or host name of the hub. Leave it empty to search your network for the hub.",
+          "scan_network": "Only used when Host is empty and the hub does not announce itself. The network the hub is on, for example 192.168.1.0/24, or any address on it. Separate several with commas. Home Assistant's own networks are always searched too.",
+          "local_key": "The hub's 16 character Tuya local key."
+        }
+      }
+    },
+    "progress": {
+      "search": "Searching your network for the hub. This usually takes under a minute."
+    },
+    "error": {
+      "cannot_connect": "Failed to connect to the hub. Check the host and that the hub is powered and on the network.",
+      "invalid_auth": "The hub rejected the local key. Check the device ID and local key.",
+      "invalid_account": "The Gemstone account rejected the sign-in. Check the email, password and country code. The cloud said: {cloud_message} ({cloud_code})",
+      "cloud_unreachable": "Could not reach the Gemstone cloud. Check the internet connection and try again. ({cloud_code}: {cloud_message})",
+      "cloud_error": "The Gemstone cloud returned an error: {cloud_message} ({cloud_code})",
+      "no_devices": "There are no devices with a local key on this Gemstone account.",
+      "device_not_in_account": "This hub is not on that Gemstone account. Sign in with the account the hub was added to in the Gemstone Lights app.",
+      "hub_not_found": "Could not find the hub on your network. Enter its IP address, or enter the network it is on (for example 192.168.1.0/24) in Network to search.",
+      "invalid_network": "The network to search is not valid: {network_error}",
+      "unknown": "Unexpected error"
+    },
+    "abort": {
+      "already_configured": "This hub is already configured",
+      "reconfigure_successful": "The hub was reconfigured successfully"
+    }
+  },
+  "entity": {
+    "button": {
+      "update_library": {
+        "name": "Update pattern library"
+      },
+      "restart_controller": {
+        "name": "Restart controller"
+      }
+    },
+    "select": {
+      "library_folder": {
+        "name": "Library folder"
+      },
+      "library_pattern": {
+        "name": "Library pattern"
+      },
+      "direction": {
+        "name": "Direction"
+      }
+    },
+    "number": {
+      "effect_speed": {
+        "name": "Effect speed"
+      }
+    }
+  },
+  "exceptions": {
+    "cannot_connect": {
+      "message": "Could not talk to the Gemstone hub: {error}"
+    },
+    "invalid_key": {
+      "message": "The Gemstone hub rejected the local key: {error}"
+    },
+    "pattern_not_found": {
+      "message": "Could not find that library pattern: {error}"
+    },
+    "invalid_pattern": {
+      "message": "Invalid pattern: {error}"
+    },
+    "invalid_raw_pattern": {
+      "message": "Invalid DP 101 pattern blob: {error}"
+    },
+    "unknown_effect": {
+      "message": "Unknown effect: {effect}"
+    },
+    "no_active_pattern": {
+      "message": "No pattern is playing"
+    },
+    "invalid_direction": {
+      "message": "The running pattern does not accept the direction {direction}"
+    },
+    "pack_index_unreachable": {
+      "message": "Could not download the pattern pack list from gemstonelights.com: {error}"
+    },
+    "pack_index_invalid": {
+      "message": "The pattern pack list from gemstonelights.com could not be used: {error}"
+    },
+    "no_packs_downloaded": {
+      "message": "None of the {count} pattern packs could be downloaded. The library was not changed."
+    },
+    "pack_save_failed": {
+      "message": "Could not save the downloaded patterns: {error}"
+    },
+    "update_in_progress": {
+      "message": "A pattern library update is already running"
+    }
+  },
+  "services": {
+    "play_library_pattern": {
+      "name": "Play library pattern",
+      "description": "Plays a pattern from the Gemstone pattern library by name.",
+      "fields": {
+        "pattern": {
+          "name": "Pattern",
+          "description": "Pattern name, matched without regard to case."
+        },
+        "folder": {
+          "name": "Folder",
+          "description": "Library folder. Needed when the same name is in several folders."
+        }
+      }
+    },
+    "play_pattern": {
+      "name": "Play pattern",
+      "description": "Builds a pattern from up to 10 colours and plays it.",
+      "fields": {
+        "colors": {
+          "name": "Colors",
+          "description": "List of 1 to 10 colours, each [r, g, b] or [r, g, b, w] with values 0 to 255."
+        },
+        "animation": {
+          "name": "Animation",
+          "description": "Animation id, 0 to 255. Defaults to 0."
+        },
+        "direction": {
+          "name": "Direction",
+          "description": "Direction value. 0 Right, 1 Left, 2 Left & Right, 3 In, 4 Out & In. Chase, Marquee, Flow, Around, Ghost, Pacman, Wave and Multi Pulse use all five; Stretch, Gradient, Spotlight, Flicker, Glitch and Sway use only 0 and 1; the other animations have no direction. For IsoFade it is the spacing instead, 0 to 14: 0 is 1 on 1 off, 1 is 1 on 2 off, up to 4 (1 on 5 off), then 5 to 9 for 2 on and 10 to 14 for 3 on. Defaults to 0."
+        },
+        "speed": {
+          "name": "Speed",
+          "description": "Speed, 0 to 255. Defaults to the Effect speed setting."
+        },
+        "brightness": {
+          "name": "Brightness",
+          "description": "Pattern brightness, 0 to 255. Defaults to 255."
+        },
+        "background": {
+          "name": "Background",
+          "description": "Background colour [r, g, b] or [r, g, b, w]. Defaults to off."
+        }
+      }
+    },
+    "send_raw_pattern": {
+      "name": "Send raw pattern",
+      "description": "Plays a raw DP 101 pattern blob, for example one copied from patterns.json.",
+      "fields": {
+        "dp101": {
+          "name": "DP 101 blob",
+          "description": "Base64 pattern blob."
+        }
+      }
+    },
+    "update_library": {
+      "name": "Update pattern library",
+      "description": "Downloads every pattern pack from the Gemstone Lights website and adds them to the pattern library of every hub. Only gemstonelights.com is contacted. Returns the number of packs and patterns downloaded and the packs that failed."
+    }
+  }
+}

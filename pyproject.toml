@@ -1,0 +1,25 @@
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+
+[tool.ruff]
+# Home Assistant 2026.11 runs on Python 3.14, but the code must also import on
+# 3.13 for the local test environment.
+target-version = "py313"
+line-length = 88
+
+[tool.ruff.lint]
+select = ["B", "C4", "E", "F", "I", "PL", "RUF", "SIM", "TRY004", "UP", "W"]
+ignore = [
+    "E501",     # long lines are left to the formatter
+    "PLR0913",  # entity actions mirror their service fields
+    "PLR0917",  # same, for positional arguments
+    "PLR2004",  # magic values are fine in tests and DP maps
+    "PLR0911",
+    "PLR0912",
+]
+
+[tool.ruff.lint.isort]
+known-first-party = ["custom_components"]
+combine-as-imports = true

@@ -1,0 +1,91 @@
+# Home Assistant usage examples for the Gemstone Hub1 (gen 1)
+# ----------------------------------------------------------------
+# These are SNIPPETS, not a full integration. The hub speaks local Tuya v3.4,
+# so the easiest route today is the LocalTuya custom integration (via HACS).
+#
+# 1) Install "LocalTuya" from HACS.
+# 2) Add your hub:  Device ID + Local Key (from gemstone-hub1.local.json),
+#    IP = the hub's LAN address, protocol version = 3.4.
+# 3) Add a "light" entity and map these data points:
+#       Switch / on-off      -> DP 20
+#       Brightness (0-1000)  -> DP 22
+#       Colour (HSV)         -> DP 24
+#       Color temp           -> DP 23
+#       Work mode            -> DP 21   (white | colour)
+#    That gives on/off, dimming, solid colour and white in Home Assistant.
+#
+# 4) PATTERNS = DP 101 (a base64 blob; see ../docs/findings.md). It is write-only
+#    and not listed in LocalTuya's auto-detect, so play patterns with the
+#    `localtuya.set_dp` service, as below. Every pattern's blob is in
+#    ../gemstone-patterns.json  (1,389 of them).
+
+# --- A dropdown of a few favourite patterns -------------------------------
+input_select:
+  gemstone_pattern:
+    name: Gemstone Pattern
+    options:
+      - "Off"
+      - "Christmas-1 / Candycane"
+      - "Halloween-1 / Traditional"
+      - "F1 / Red Bull"
+      - "Canada-Day / Canada Day"
+    initial: "Off"
+    icon: mdi:string-lights
+
+# --- Script that writes the chosen pattern's blob to DP 101 ----------------
+# Replace <device_id> with your LocalTuya device id. Copy the dp101 strings for
+# the patterns you want out of ../gemstone-patterns.json. (Tip: you can generate
+# a full mapping for all 1,389 with tools/gemstone_patterns.py export.)
+script:
+  gemstone_play_pattern:
+    alias: Gemstone - play selected pattern
+    sequence:
+      - choose:
+          - conditions: "{{ is_state('input_select.gemstone_pattern', 'Off') }}"
+            sequence:
+              - service: localtuya.set_dp
+                data:
+                  device_id: "<device_id>"
+                  dp: 20
+                  value: false
+          - conditions: "{{ is_state('input_select.gemstone_pattern', 'Christmas-1 / Candycane') }}"
+            sequence:
+              - service: localtuya.set_dp
+                data: { device_id: "<device_id>", dp: 20, value: true }
+              - service: localtuya.set_dp
+                data:
+                  device_id: "<device_id>"
+                  dp: 101
+                  value: "AwAAAAAAAAAA5v8DA/8AAAD/AAAA////AA=="   # Candycane
+          - conditions: "{{ is_state('input_select.gemstone_pattern', 'Halloween-1 / Traditional') }}"
+            sequence:
+              - service: localtuya.set_dp
+                data: { device_id: "<device_id>", dp: 20, value: true }
+              - service: localtuya.set_dp
+                data:
+                  device_id: "<device_id>"
+                  dp: 101
+                  value: "AwAAAAAAAAAA5v8DBf83AAD/NwAA/zcAAGsA/wBrAP8A"  # Traditional
+          - conditions: "{{ is_state('input_select.gemstone_pattern', 'F1 / Red Bull') }}"
+            sequence:
+              - service: localtuya.set_dp
+                data: { device_id: "<device_id>", dp: 20, value: true }
+              - service: localtuya.set_dp
+                data:
+                  device_id: "<device_id>"
+                  dp: 101
+                  value: "AwAACgoKAAkA4P8DCgAA/wAAAP8AAAD/AAAA/wD/AAAA/wAAAP+iAAD/ogAA/6IAAP+iAAA="  # Red Bull
+
+# --- Play automatically whenever the dropdown changes ----------------------
+automation:
+  - alias: Gemstone - apply pattern on selection
+    trigger:
+      - platform: state
+        entity_id: input_select.gemstone_pattern
+    action:
+      - service: script.gemstone_play_pattern
+
+# --------------------------------------------------------------------------
+# Alternative without LocalTuya: run examples/play_pattern.py on a machine with
+# Python + tinytuya and call it from HA via a `shell_command`. LocalTuya is
+# cleaner and keeps everything inside Home Assistant.

@@ -1,0 +1,9 @@
+{
+  "note": "Copy this to gemstone-hub1.local.json and fill in your hub's values. SECRET: never commit the real file.",
+  "name": "GM Controller",
+  "id": "ebXXXXXXXXXXXXXXXXXXXX",
+  "key": "XXXXXXXXXXXXXXXX",
+  "ip_lan": "10.0.0.x",
+  "product_id": "l4rlmt9ko5v1xq8o",
+  "version": "3.4"
+}

@@ -1,0 +1,28 @@
+# SECRETS: the hub's local key and the app credentials live in these. Never commit them.
+*.local.json
+
+# The vendor's app is their copyrighted work. Never commit it.
+*.apk
+*.xapk
+*.aab
+
+# Captures and working files that can hold keys or session data
+*.pcap
+*.pcapng
+*.har
+*.log
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Tool caches
+.ruff_cache/
+.pytest_cache/
+
+# Editor and assistant state
+.claude/
+.vscode/
+.idea/
