@@ -15,16 +15,40 @@ use completely different protocols.
 
 ## Install
 
-**HACS (custom repository)**
+Requires **Home Assistant 2026.2 or later**.
 
-1. HACS, three-dot menu, **Custom repositories**.
-2. Add `https://github.com/coreyjansen/homeassistant-gemstone-hub1`, type **Integration**.
-3. Download **Gemstone Lights Hub1** and restart Home Assistant.
+### One click (recommended)
 
-**Manual**
+[![Open your Home Assistant instance and open a repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=coreyjansen&repository=homeassistant-gemstone-hub1&category=integration)
 
-Copy `custom_components/gemstone_hub1` into `<config>/custom_components/` and restart
-Home Assistant.
+1. Click the button. It opens this repository in your own Home Assistant.
+2. This is a custom repository, so Home Assistant offers to add it first. Accept.
+3. Select **Download**, then restart Home Assistant.
+4. Continue with [Set up](#set-up).
+
+The button opens the **Marketplace** on Home Assistant 2026.11 and later. On older
+versions, use this one, which opens HACS (HACS must already be installed):
+
+[![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=coreyjansen&repository=homeassistant-gemstone-hub1&category=integration)
+
+### Add the custom repository by hand
+
+1. Open **Settings → Marketplace** (Home Assistant 2026.11 and later) or **HACS** (older).
+2. Open the three-dot menu in the top right and choose **Custom repositories**.
+3. Repository: `https://github.com/coreyjansen/homeassistant-gemstone-hub1`. Type: **Integration**. Select **Add**.
+4. Search for **Gemstone Lights Hub1**, select **Download**, then restart Home Assistant.
+
+### Manual
+
+1. Download the latest release from the [releases page](https://github.com/coreyjansen/homeassistant-gemstone-hub1/releases).
+2. Copy the `custom_components/gemstone_hub1` folder into `<config>/custom_components/`.
+3. Restart Home Assistant.
+
+### Update and remove
+
+- **Update:** the Marketplace or HACS shows an update when a new release is published.
+- **Remove:** delete the hub under **Settings → Devices & Services**, then remove the
+  integration in the Marketplace or HACS (or delete the folder), and restart.
 
 ## Set up
 
